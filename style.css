@@ -1767,16 +1767,37 @@ textarea {
 }
 
 .closing-seal {
+  position: relative;
   width: 130px;
   height: 130px;
 }
 
-.closing-seal img {
+.closing-seal-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: sealBreath 2.4s ease-in-out infinite alternate;
+}
+
+.closing-seal-inner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  animation: sealBreath 2.4s ease-in-out infinite alternate;
+}
+
+.closing-seal-initials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif-caps);
+  font-weight: 700;
+  font-size: 23px;
+  color: var(--maroon);
+  user-select: none;
+  pointer-events: none;
 }
 
 @keyframes sealBreath {
@@ -1887,7 +1908,7 @@ textarea {
   .hero-boat img,
   .hero-lake-ripples,
   .pheras-orb,
-  .closing-seal img {
+  .closing-seal-inner {
     animation: none;
   }
 
